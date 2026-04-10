@@ -1,0 +1,99 @@
+import random
+
+class Alien:
+    def __init__(self, name, power, speed, durability, intelligence, abilities, strengths, weaknesses):
+        self.name = name
+        self.power = power               # Sức mạnh vật lý/năng lượng (1-100)
+        self.speed = speed               # Tốc độ (1-100)
+        self.durability = durability     # Độ bền/Phòng thủ (1-100)
+        self.intelligence = intelligence # Trí tuệ (1-100)
+        self.abilities = abilities       # Danh sách khả năng
+        self.strengths = strengths       # Điểm mạnh
+        self.weaknesses = weaknesses     # Điểm yếu
+
+# Cơ sở dữ liệu các Alien (Bạn có thể thêm TẤT CẢ các alien khác vào đây)
+ALIEN_DB = {
+    "Heatblast": Alien("Heatblast", 85, 40, 60, 50, ["Điều khiển lửa", "Hấp thụ nhiệt", "Bay bằng lửa"], ["Tấn công diện rộng", "Sát thương cao"], ["Nước", "Thiếu oxy"]),
+    "XLR8": Alien("XLR8", 40, 100, 45, 60, ["Siêu tốc độ", "Chạy trên nước", "Tạo lốc xoáy"], ["Nhanh nhẹn", "Phản xạ cực cao"], ["Mặt đường trơn trượt", "Lực cản từ tính"]),
+    "Four Arms": Alien("Four Arms", 95, 30, 90, 40, ["Siêu sức mạnh", "Tạo sóng xung kích bằng tay", "Nhảy siêu cao"], ["Sức mạnh cơ bắp tuyệt đối", "Da dày"], ["Thiếu linh hoạt", "Thân hình to lớn dễ làm mục tiêu"]),
+    "Diamondhead": Alien("Diamondhead", 75, 40, 95, 60, ["Thao túng pha lê", "Tái tạo cơ thể", "Bắn đạn pha lê"], ["Siêu bền", "Kháng năng lượng"], ["Sóng âm tần số cao"]),
+    "Alien X": Alien("Alien X", 100, 100, 100, 100, ["Thay đổi thực tại", "Dịch chuyển tức thời", "Bất tử"], ["Quyền năng tuyệt đối"], ["Phải được sự đồng thuận của Serena và Bellicus"])
+}
+
+class HybridAlien:
+    def __init__(self, primary_gene, secondary_gene):
+        self.primary = ALIEN_DB[primary_gene]
+        self.secondary = ALIEN_DB[secondary_gene]
+        self.name = f"{self.primary.name}-{self.secondary.name}"
+        
+        # Hình ảnh minh họa (Giả lập link URL hoặc tên file)
+        self.image_url = f"https://biomnitrix-db.com/images/{self.primary.name.lower()}_{self.secondary.name.lower()}.png"
+        
+        # Tính toán thông số (Lấy trung bình cộng cộng thêm buff đột biến ngẫu nhiên 0-10%)
+        self.power = int((self.primary.power + self.secondary.power) / 2 * random.uniform(1.0, 1.1))
+        self.speed = int((self.primary.speed + self.secondary.speed) / 2 * random.uniform(1.0, 1.1))
+        self.durability = int((self.primary.durability + self.secondary.durability) / 2 * random.uniform(1.0, 1.1))
+        self.intelligence = int((self.primary.intelligence + self.secondary.intelligence) / 2 * random.uniform(1.0, 1.1))
+        
+        # Đảm bảo chỉ số không vượt quá 100 (Trừ trường hợp của Alien X có thể ngoại lệ)
+        self.power = min(self.power, 100)
+        self.speed = min(self.speed, 100)
+        self.durability = min(self.durability, 100)
+        self.intelligence = min(self.intelligence, 100)
+        
+        # Dung hợp khả năng, điểm mạnh, điểm yếu
+        self.abilities = list(set(self.primary.abilities + self.secondary.abilities))
+        self.strengths = list(set(self.primary.strengths + self.secondary.strengths))
+        self.weaknesses = list(set(self.primary.weaknesses + self.secondary.weaknesses))
+
+    def evaluate_danger_level(self):
+        total_stats = self.power + self.speed + self.durability + self.intelligence
+        if total_stats < 150:
+            return "Thấp (Cấp 1) - An toàn, dễ kiểm soát"
+        elif total_stats < 250:
+            return "Trung bình (Cấp 2) - Cần cẩn trọng"
+        elif total_stats < 320:
+            return "Cao (Cấp 3) - Có thể phá hủy một thành phố"
+        elif total_stats < 380:
+            return "Cực cao (Cấp 4) - Đe dọa cấp hành tinh"
+        else:
+            return "Tầm cỡ Vũ trụ (Cấp 5) - Cấp độ thực thể vũ trụ, cực kỳ nguy hiểm"
+
+    def display_profile(self):
+        print("="*50)
+        print(f"🧬 KẾT QUẢ LAI TẠO: {self.name.upper()} 🧬")
+        print("="*50)
+        print(f"🖼️ Hình ảnh (Mô phỏng): [Hiển thị ảnh tại {self.image_url}]")
+        print("-" * 50)
+        print("📊 THÔNG SỐ SỨC MẠNH:")
+        print(f"   - Sức mạnh vật lý : {self.power}/100")
+        print(f"   - Tốc độ          : {self.speed}/100")
+        print(f"   - Độ bền          : {self.durability}/100")
+        print(f"   - Trí tuệ         : {self.intelligence}/100")
+        print("-" * 50)
+        print(f"⚠️ ĐÁNH GIÁ ĐỘ NGUY HIỂM: {self.evaluate_danger_level()}")
+        print("-" * 50)
+        print("✨ KHẢ NĂNG (Abilities):")
+        for ability in self.abilities:
+            print(f"   + {ability}")
+        print("\n💪 ĐIỂM MẠNH (Strengths):")
+        for strength in self.strengths:
+            print(f"   + {strength}")
+        print("\n🩸 ĐIỂM YẾU (Weaknesses):")
+        for weakness in self.weaknesses:
+            print(f"   + {weakness}")
+        print("="*50)
+
+# --- CHẠY THỬ NGHIỆM ---
+if __name__ == "__main__":
+    # Ví dụ 1: Lai tạo giữa Heatblast (Lửa) và XLR8 (Tốc độ)
+    print("Tiến hành lai tạo Mẫu 1...")
+    hybrid_1 = HybridAlien("Heatblast", "XLR8")
+    hybrid_1.display_profile()
+    
+    print("\n")
+    
+    # Ví dụ 2: Lai tạo giữa Four Arms (Sức mạnh) và Diamondhead (Phòng thủ)
+    print("Tiến hành lai tạo Mẫu 2...")
+    hybrid_2 = HybridAlien("Four Arms", "Diamondhead")
+    hybrid_2.display_profile()
